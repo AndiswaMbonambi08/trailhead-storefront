@@ -210,3 +210,23 @@ Outstanding: real collection/channel publication checks, current access checks,
 Windows GraphQL workaround if needed, intentional failures with restoration,
 browser-token scan, parity screenshots, new-filter-value proof, clean final checks,
 preview deployment and pull request. None are claimed completed by this README.
+
+## Pause checkpoint: Assignment 14.2
+
+- Implementation checkpoint: 312ac76.
+- PR: https://github.com/AndiswaMbonambi08/trailhead-storefront/pull/1
+- Preview: https://01m9eqg91ya5vc1m1nd0a5e203-6d0311cada4d28ea106e.myshopify.dev
+- 35 specs tests passed; full typecheck including GraphQL passed.
+- Production build passed after the stored-weight-unit fix.
+- Earlier browser-build scan found no private token in 41 files.
+- Misspelled query field and raw-weight-JSON failures were captured,
+  restored, and checked successfully.
+- Trek Pack specs were confirmed on the deployed preview.
+- Search & Discovery installed; Waterproof rating and Product type added.
+- Camping showed Water-resistant (1), plus product-type options.
+
+Still outstanding: theme/Hydrogen screenshot comparisons, Spec Manager edit
+proof, new rating/count-1 proof, URL/reload/Back/combined/empty filter checks,
+storefront-access-off evidence and restoration, completed README decisions,
+reviewer access verification, and final PR evidence.
+Assignment 14.2 is paused, not complete. Do not merge solely from this checkpoint.
