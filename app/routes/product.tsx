@@ -13,6 +13,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { ProductCard, PRODUCT_CARD_FRAGMENT } from "~/components/ProductCard";
 import { openCartDrawer } from "~/lib/cart-drawer";
 import { formatPrice, salePercent } from "~/lib/money";
+import { readSpecs } from "~/lib/specs.mjs";
 import { ProductProvider, useProductForm } from "~/lib/product";
 import { storefrontClientContext } from "~/lib/storefront";
 import { formatPageTitle, getShopNameFromRootMatch } from "~/lib/storefront-shop";
@@ -62,6 +63,32 @@ const PRODUCT_QUERY = gql(
         vendor
         description
         descriptionHtml
+        seo {
+          title
+          description
+        }
+        weight: metafield(namespace: "custom", key: "weight") {
+          type
+          value
+        }
+        waterproofRating: metafield(namespace: "custom", key: "waterproof_rating") {
+          type
+          value
+        }
+        materials: metafield(namespace: "custom", key: "materials") {
+          type
+          value
+        }
+        sizeChart: metafield(namespace: "custom", key: "size_chart") {
+          reference {
+            ... on Metaobject {
+              fields {
+                key
+                value
+              }
+            }
+          }
+        }
         requiresSellingPlan
         encodedVariantExistence
         encodedVariantAvailability
@@ -133,13 +160,20 @@ const PRODUCT_QUERY = gql(
   [PRODUCT_VARIANT_FRAGMENT, PRODUCT_CARD_FRAGMENT],
 );
 
-export function meta({ matches }: Route.MetaArgs) {
+export function meta({ data, matches }: Route.MetaArgs) {
   const shopName = getShopNameFromRootMatch(matches[0]);
+  const product = data?.product;
   return [
-    { title: formatPageTitle("Product", shopName) },
+    {
+      title: product
+        ? product.seo.title?.trim() || product.title
+        : formatPageTitle("Product", shopName),
+    },
     {
       name: "description",
-      content: `Shop the ${shopName} product detail page.`,
+      content: product
+        ? product.seo.description?.trim() || product.description
+        : "",
     },
   ];
 }
@@ -676,6 +710,58 @@ function AddToCart({
   );
 }
 
+
+function ProductSpecs({ product }: { product: ProductData }) {
+  const specs = readSpecs(product);
+  if (specs.rows.length === 0 && !specs.chart) return null;
+
+  return (
+    <section className="my-6" aria-label="Specs">
+      <h2 className="text-lg font-medium">Specs</h2>
+      <dl>
+        {specs.rows.map((row) => (
+          <div
+            key={row.label}
+            className="border-border flex justify-between gap-4 border-b py-2"
+          >
+            <dt>{row.label}</dt>
+            <dd>
+              <ul className="m-0 list-none p-0">
+                {row.values.map((value, index) => (
+                  <li key={index}>{value}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {specs.chart ? (
+        <table className="mt-4 w-full border-collapse text-left">
+          <caption>{specs.chart.name}</caption>
+          <thead>
+            <tr>
+              <th scope="col" className="border-border border-b p-2">Size</th>
+              <th scope="col" className="border-border border-b p-2">
+                {specs.chart.measurementName}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {specs.chart.sizes.map((size, index) => (
+              <tr key={index}>
+                <th scope="row" className="border-border border-b p-2">{size}</th>
+                <td className="border-border border-b p-2">
+                  {specs.chart?.measurements[index] ?? ""}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : null}
+    </section>
+  );
+}
+
 function ProductInfo({
   product,
   selectedVariant,
@@ -716,6 +802,8 @@ function ProductInfo({
           selectedVariant={selectedVariant}
         />
       </div>
+
+      <ProductSpecs product={product} />
 
       <h2 className="sr-only">Product details</h2>
       <details className="group border-border border-t border-b" name="product-details" open>

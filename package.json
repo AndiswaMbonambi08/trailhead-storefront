@@ -9,7 +9,8 @@
     "dev": "vite dev",
     "dev:https": "hydrogen skills check --mode=warn && vite dev",
     "preview": "react-router build && vite preview",
-    "typecheck": "react-router typegen && tsc && hydrogen gql check --fail-on-warn"
+    "typecheck": "react-router typegen && tsc && node node_modules/@shopify/hydrogen/node_modules/gql.tada/bin/cli.js check --tsconfig tsconfig.graphql.json --level info --fail-on-warn",
+    "test": "node --test tests/specs.test.mjs"
   },
   "dependencies": {
     "@remix-run/cookie": "^0.6.0",

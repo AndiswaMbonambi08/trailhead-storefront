@@ -1,0 +1,9 @@
+
+> trailhead-storefront@0.0.0 typecheck
+> react-router typegen && tsc && node node_modules/@shopify/hydrogen/node_modules/gql.tada/bin/cli.js check --tsconfig tsconfig.graphql.json --level info --fail-on-warn
+
+app/routes/product.tsx(820,20): error TS2551: Property 'descriptionHtml' does not exist on type '{ id: string; handle: string; title: string; vendor: string; description: string; descriptionHtmll: undefined; seo: { title: string | null; description: string | null; }; weight: { type: string; value: string; } | null; ... 11 more ...; adjacentVariants: { ...; }[]; }'. Did you mean 'descriptionHtmll'?
+app/routes/product.tsx(821,61): error TS2551: Property 'descriptionHtml' does not exist on type '{ id: string; handle: string; title: string; vendor: string; description: string; descriptionHtmll: undefined; seo: { title: string | null; description: string | null; }; weight: { type: string; value: string; } | null; ... 11 more ...; adjacentVariants: { ...; }[]; }'. Did you mean 'descriptionHtmll'?
+[33mThe `envFile` option is deprecated, please use `envDir: false` instead.[39m
+[33mThe `envFile` option is deprecated, please use `envDir: false` instead.[39m
+[33mThe `envFile` option is deprecated, please use `envDir: false` instead.[39m
