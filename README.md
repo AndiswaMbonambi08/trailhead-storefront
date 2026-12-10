@@ -230,3 +230,97 @@ proof, new rating/count-1 proof, URL/reload/Back/combined/empty filter checks,
 storefront-access-off evidence and restoration, completed README decisions,
 reviewer access verification, and final PR evidence.
 Assignment 14.2 is paused, not complete. Do not merge solely from this checkpoint.
+
+## Club decisions
+
+Planning draft: implementation and store-specific outcomes are not yet verified.
+
+### 1. Follow an order
+The storefront submits cart actions and renders Shopify's response.
+Customer Accounts handles sign-in; checkout handles buyer identification,
+discount validation and payment. The account page reads order savings.
+The planned Flow workflows handle membership tagging and stock alerts,
+not the storefront. Test orders will use the store's test gateway.
+
+### 2. Honest discount status
+A pure tested function will check pending state first, then Shopify's
+returned applicability. Show Checking while pending, an ineligible message
+when rejected, and Applied only when the available evidence supports it.
+Applying/removing a code must preserve other codes and existing cart actions.
+
+### 3. CLUB10 eligibility
+Plan: 10% off, restricted through the discount's own customer-segment
+eligibility. Segment rule: customer_tags CONTAINS 'club-member'.
+Do not implement membership eligibility only in browser code.
+For CLUB10 without confirmed buyer eligibility, use
+"Members' code: confirmed at checkout" rather than promising Applied.
+Record actual cart and checkout outcomes for guest, signed-in non-member,
+and signed-in member. Store-specific timing remains to be tested.
+Initial policy: do not combine CLUB10 with the earlier kit discount;
+verify the saved combination settings and document any later change.
+
+### 4. Workflow plans and no-op cases
+Membership: after an order, require a customer, total spend >= R5 000,
+and no existing club-member tag; then add the tag.
+No action for no customer, spend below threshold, or an existing member.
+Inventory: quantity change, prior quantity >= 5 and new quantity < 5;
+then send one internal warehouse email with product, variant and quantity.
+No alert above threshold, while already below it, or on restocking.
+Restocking to at least 5 permits a later crossing to alert again.
+Verify trigger fields, spend timing, currency and recipient before building.
+
+### 5. Why these tools
+Choose Flow for the requested merchant-maintainable event automations.
+Consider an app/webhook when external integration or custom processing
+requires application-owned logic, with retries and duplicate handling.
+Consider a discount function for custom checkout discount calculation,
+not for replacing these tagging and notification workflows.
+
+### 6. Local HTTPS and security
+Customer Account OAuth requires HTTPS and does not support localhost.
+Plan to use npm run dev:https and verify the generated hostname,
+certificate trust and callback configuration.
+If certificate installation is unavailable, use an approved HTTPS tunnel
+with matching callback/origin/logout settings, or test on Oxygen.
+Never bypass certificate validation or expose private tokens.
+The deliberate HTTP-localhost failure must be recorded, not assumed.
+
+### 7. Test customers and orders
+These are planned roles, not claims that customers/orders already exist.
+
+| Buyer/case | Order/sign-in | Code expectation | Tag expectation | Stock expectation |
+| --- | --- | --- | --- | --- |
+| Guest without an account | Guest checkout | CLUB10 not promised; verify after email | No customer means no tag action | Alert only on crossing |
+| Non-member | Signed in, total stays below R5 000 | Rejected | No tag | Alert only on crossing |
+| Threshold buyer | Signed in, first order takes total to >= R5 000 | No early membership promise | Tag after qualifying run | Alert only on crossing |
+| Existing member | Signed in, next order | CLUB10 eligible; verify order savings | No duplicate change | Alert only on crossing |
+| Already-low variant | Sell from 4 to 3 | Not relevant | Not relevant | No second email |
+| Restocked variant | Restock to 5+, then drop below 5 | Not relevant | Not relevant | One new email |
+
+Before implementation: inspect the installed cart types and current account
+query, verify new customer accounts and test payments, select a warehouse
+recipient, and prepare dated evidence for all required positive/no-op cases.
+Do not send internal emails or place orders before confirming test details.
+
+### 14.3 implementation checkpoint
+
+- Shared discount form added to cart drawer and /cart.
+- Six discount-status tests added; all 41 project tests passed.
+- Invalid-code rejection and removal observed locally.
+- Typecheck, GraphQL validation, and production build passed.
+- Local HTTPS sign-in and signed-in empty order history verified.
+- Trail Club members segment saved; CLUB10 saved as 10% off orders,
+  segment-restricted, with no discount combinations.
+- Live Customer Account API 2026-10 rejected Order.discountInformation,
+  despite bundled types accepting it. Live introspection confirmed its absence.
+- Current workaround sums line-item and shipping discount allocations.
+  Orders beyond 100 line items show savings unavailable, not a partial total.
+  Real discounted-order amounts have not yet been verified.
+- Temporary schema diagnostic removed.
+
+Remaining: complete order-line pagination, savings tests and real-order proof,
+buyer identity at checkout, three-buyer CLUB10 evidence, both Flow workflows
+and their positive/no-op runs, required deliberate failures, token scan,
+Oxygen sign-in verification, final README evidence, and PR.
+Flow preparation failed because its tool connection was unavailable;
+no workflow was created or activated. Assignment is not complete.

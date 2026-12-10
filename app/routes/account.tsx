@@ -30,6 +30,39 @@ const ACCOUNT_QUERY = gql(`
           processedAt
           financialStatus
           statusPageUrl
+          lineItems(first: 100) {
+            nodes {
+              discountAllocations {
+                allocatedAmount {
+                  amount
+                  currencyCode
+                }
+              }
+            }
+            pageInfo {
+              hasNextPage
+            }
+          }
+          shippingDiscountAllocations {
+            allocatedAmount {
+              amount
+              currencyCode
+            }
+          }
+          discountApplications(first: 100) {
+            nodes {
+              __typename
+              ... on DiscountCodeApplication {
+                code
+              }
+              ... on AutomaticDiscountApplication {
+                title
+              }
+            }
+            pageInfo {
+              hasNextPage
+            }
+          }
           totalPrice {
             amount
             currencyCode
@@ -52,7 +85,7 @@ const buttonClass =
   "rounded-button focus-visible:outline-accent inline-flex h-11 items-center justify-center px-5 text-sm font-medium no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]";
 
 export function meta({}: Route.MetaArgs) {
-  return [{ title: "Account · CORE" }];
+  return [{ title: "Account | Trailhead Gear" }];
 }
 
 export async function loader({ context, request }: Route.LoaderArgs) {
@@ -176,6 +209,66 @@ function Customer({ customer }: { customer: Customer }) {
   );
 }
 
+function OrderSavings({
+  order,
+}: {
+  order: Customer["orders"]["nodes"][number];
+}) {
+  const allocations = [
+    ...order.lineItems.nodes.flatMap((line) => line.discountAllocations),
+    ...order.shippingDiscountAllocations,
+  ];
+  const amounts = allocations.map((allocation) => allocation.allocatedAmount);
+  const currencyCode = order.totalPrice.currencyCode;
+  const validAmounts = amounts.every(
+    (money) => money.currencyCode === currencyCode &&
+      /^\d+(?:\.\d+)?$/.test(money.amount),
+  );
+  const complete = !order.lineItems.pageInfo.hasNextPage && validAmounts;
+  const scale = Math.max(2, ...amounts.map(
+    (money) => (money.amount.split(".")[1] ?? "").length,
+  ));
+  const total = complete ? amounts.reduce((sum, money) => {
+    const [whole, fraction = ""] = money.amount.split(".");
+    return sum + BigInt(whole + fraction.padEnd(scale, "0"));
+  }, 0n) : 0n;
+  const digits = total.toString().padStart(scale + 1, "0");
+  const savings = {
+    amount: digits.slice(0, -scale) + "." + digits.slice(-scale),
+    currencyCode,
+  };
+  const reasons = order.discountApplications.nodes.flatMap((application) => {
+    if (application.__typename === "DiscountCodeApplication") {
+      return ["Code: " + application.code];
+    }
+    if (application.__typename === "AutomaticDiscountApplication") {
+      return ["Automatic discount: " + application.title];
+    }
+    return ["Other discount"];
+  });
+
+  return (
+    <div className="text-on-surface-secondary w-full text-sm">
+      <p>
+        {complete
+          ? "Discount savings: " + formatPrice(savings)
+          : "Savings unavailable: the full discount total could not be verified."}
+      </p>
+      {reasons.length ? (
+        <ul className="mt-1 list-inside list-disc">
+          {reasons.map((reason, index) => <li key={index}>{reason}</li>)}
+        </ul>
+      ) : null}
+      {order.discountApplications.pageInfo.hasNextPage ? (
+        <p>
+          Additional discounts are listed on{" "}
+          <a href={order.statusPageUrl} className="underline">the order details</a>.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 function Orders({ orders }: { orders: Customer["orders"] }) {
   const navigation = useNavigation();
   const isPaging = navigation.state === "loading" && navigation.location?.pathname === "/account";
@@ -216,6 +309,7 @@ function Orders({ orders }: { orders: Customer["orders"] }) {
               <span className="text-on-surface ms-auto font-medium">
                 {formatPrice(order.totalPrice)}
               </span>
+              <OrderSavings order={order} />
             </li>
           ))}
         </ul>
