@@ -1,0 +1,263 @@
+
+> trailhead-storefront@0.0.0 test
+> node --test tests/specs.test.mjs
+
+✖ every required spec, exact order and readable values (11.5415ms)
+✔ no specs produces no rows or chart (0.6378ms)
+✖ preserves stored unit g (0.9832ms)
+✖ preserves stored unit kg (0.4927ms)
+✖ preserves stored unit oz (1.5505ms)
+✖ preserves stored unit lb (0.4323ms)
+✔ hides invalid weight null (0.3421ms)
+✔ hides invalid weight  (0.721ms)
+✔ hides invalid weight { (1.1337ms)
+✔ hides invalid weight null (0.4692ms)
+✔ hides invalid weight [] (0.937ms)
+✔ hides invalid weight {} (2.3552ms)
+✔ hides invalid weight {"value":"420","unit":"g"} (0.3232ms)
+✔ hides invalid weight {"value":-1,"unit":"g"} (0.2202ms)
+✔ hides invalid weight {"value":0,"unit":"g"} (0.2591ms)
+✔ hides invalid weight {"value":420,"unit":"UNKNOWN_UNIT"} (0.1786ms)
+✔ hides invalid weight {"value":420} (0.183ms)
+✔ hides invalid or empty materials null (0.4524ms)
+✔ hides invalid or empty materials  (0.2188ms)
+✔ hides invalid or empty materials { (0.1648ms)
+✔ hides invalid or empty materials null (0.1914ms)
+✔ hides invalid or empty materials {} (0.1391ms)
+✔ hides invalid or empty materials [] (0.1505ms)
+✔ hides invalid or empty materials ["Nylon",2] (0.1416ms)
+✔ hides missing or invalid rating null (0.315ms)
+✔ hides missing or invalid rating  (0.1424ms)
+✔ hides missing or invalid rating     (0.1327ms)
+✔ hides missing or invalid rating 42 (0.1424ms)
+✔ one missing spec does not hide the others (0.2788ms)
+✔ size chart alone keeps the specs section visible (0.3642ms)
+✔ incomplete or malformed chart stays hidden (0.3511ms)
+✖ reads stored weight unit GRAMS (0.5442ms)
+✖ reads stored weight unit KILOGRAMS (0.3197ms)
+✖ reads stored weight unit OUNCES (0.3415ms)
+✖ reads stored weight unit POUNDS (0.3975ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 26
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 340.4356
+
+✖ failing tests:
+
+test at tests\specs.test.mjs:8:1
+✖ every required spec, exact order and readable values (11.5415ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        label: 'Weight',
+        values: [
+  +       '{"value":420,"unit":"g"}'
+  -       '420 g'
+        ]
+      },
+      {
+        label: 'Waterproof rating',
+        values: [
+  
+      at TestContext.<anonymous> (file:///C:/Users/Andiswa%20Mbonambi/trailhead-storefront-14-2/tests/specs.test.mjs:9:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { label: 'Weight', values: [Array] }, { label: 'Waterproof rating', values: [Array] }, { label: 'Materials', values: [Array] } ],
+    expected: [ { label: 'Weight', values: [Array] }, { label: 'Waterproof rating', values: [Array] }, { label: 'Materials', values: [Array] } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\specs.test.mjs:26:3
+✖ preserves stored unit g (0.9832ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"value":1.6,"unit":"g"}'
+  - '1.6 g'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Andiswa%20Mbonambi/trailhead-storefront-14-2/tests/specs.test.mjs:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"value":1.6,"unit":"g"}',
+    expected: '1.6 g',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\specs.test.mjs:26:3
+✖ preserves stored unit kg (0.4927ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"value":1.6,"unit":"kg"}'
+  - '1.6 kg'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Andiswa%20Mbonambi/trailhead-storefront-14-2/tests/specs.test.mjs:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"value":1.6,"unit":"kg"}',
+    expected: '1.6 kg',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\specs.test.mjs:26:3
+✖ preserves stored unit oz (1.5505ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"value":1.6,"unit":"oz"}'
+  - '1.6 oz'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Andiswa%20Mbonambi/trailhead-storefront-14-2/tests/specs.test.mjs:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"value":1.6,"unit":"oz"}',
+    expected: '1.6 oz',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\specs.test.mjs:26:3
+✖ preserves stored unit lb (0.4323ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"value":1.6,"unit":"lb"}'
+  - '1.6 lb'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Andiswa%20Mbonambi/trailhead-storefront-14-2/tests/specs.test.mjs:27:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"value":1.6,"unit":"lb"}',
+    expected: '1.6 lb',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\specs.test.mjs:97:3
+✖ reads stored weight unit GRAMS (0.5442ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"value":1.6,"unit":"GRAMS"}'
+  - '1.6 g'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Andiswa%20Mbonambi/trailhead-storefront-14-2/tests/specs.test.mjs:98:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"value":1.6,"unit":"GRAMS"}',
+    expected: '1.6 g',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\specs.test.mjs:97:3
+✖ reads stored weight unit KILOGRAMS (0.3197ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"value":1.6,"unit":"KILOGRAMS"}'
+  - '1.6 kg'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Andiswa%20Mbonambi/trailhead-storefront-14-2/tests/specs.test.mjs:98:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"value":1.6,"unit":"KILOGRAMS"}',
+    expected: '1.6 kg',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\specs.test.mjs:97:3
+✖ reads stored weight unit OUNCES (0.3415ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"value":1.6,"unit":"OUNCES"}'
+  - '1.6 oz'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Andiswa%20Mbonambi/trailhead-storefront-14-2/tests/specs.test.mjs:98:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"value":1.6,"unit":"OUNCES"}',
+    expected: '1.6 oz',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\specs.test.mjs:97:3
+✖ reads stored weight unit POUNDS (0.3975ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"value":1.6,"unit":"POUNDS"}'
+  - '1.6 lb'
+  
+      at TestContext.<anonymous> (file:///C:/Users/Andiswa%20Mbonambi/trailhead-storefront-14-2/tests/specs.test.mjs:98:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"value":1.6,"unit":"POUNDS"}',
+    expected: '1.6 lb',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -239,7 +239,7 @@ export default function CollectionRoute({ loaderData }: Route.ComponentProps) {
         void navigate(
           { search: nextSearch ? `?${nextSearch}` : "" },
           {
-            replace: searchParams.size > 0,
+            replace: false,
             preventScrollReset: true,
           },
         );

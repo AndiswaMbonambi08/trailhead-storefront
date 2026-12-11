@@ -1,0 +1,9 @@
+
+> trailhead-storefront@0.0.0 typecheck
+> react-router typegen && tsc && node node_modules/@shopify/hydrogen/node_modules/gql.tada/bin/cli.js check --tsconfig tsconfig.graphql.json --level info --fail-on-warn
+
+✓ No problems found
+
+[33mThe `envFile` option is deprecated, please use `envDir: false` instead.[39m
+[33mThe `envFile` option is deprecated, please use `envDir: false` instead.[39m
+[33mThe `envFile` option is deprecated, please use `envDir: false` instead.[39m

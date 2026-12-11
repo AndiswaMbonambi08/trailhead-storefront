@@ -1,0 +1,47 @@
+
+> trailhead-storefront@0.0.0 test
+> node --test tests/specs.test.mjs
+
+✔ every required spec, exact order and readable values (5.2707ms)
+✔ no specs produces no rows or chart (0.5136ms)
+✔ preserves stored unit g (0.462ms)
+✔ preserves stored unit kg (0.3639ms)
+✔ preserves stored unit oz (0.3299ms)
+✔ preserves stored unit lb (0.2654ms)
+✔ hides invalid weight null (0.5859ms)
+✔ hides invalid weight  (0.5837ms)
+✔ hides invalid weight { (0.4044ms)
+✔ hides invalid weight null (0.9935ms)
+✔ hides invalid weight [] (0.268ms)
+✔ hides invalid weight {} (0.2379ms)
+✔ hides invalid weight {"value":"420","unit":"g"} (0.3081ms)
+✔ hides invalid weight {"value":-1,"unit":"g"} (0.2082ms)
+✔ hides invalid weight {"value":0,"unit":"g"} (0.2032ms)
+✔ hides invalid weight {"value":420,"unit":"UNKNOWN_UNIT"} (0.223ms)
+✔ hides invalid weight {"value":420} (0.1567ms)
+✔ hides invalid or empty materials null (0.2751ms)
+✔ hides invalid or empty materials  (0.1888ms)
+✔ hides invalid or empty materials { (0.1691ms)
+✔ hides invalid or empty materials null (0.1351ms)
+✔ hides invalid or empty materials {} (0.1384ms)
+✔ hides invalid or empty materials [] (0.1459ms)
+✔ hides invalid or empty materials ["Nylon",2] (0.1442ms)
+✔ hides missing or invalid rating null (0.2091ms)
+✔ hides missing or invalid rating  (0.137ms)
+✔ hides missing or invalid rating     (0.1331ms)
+✔ hides missing or invalid rating 42 (0.1357ms)
+✔ one missing spec does not hide the others (0.2596ms)
+✔ size chart alone keeps the specs section visible (0.3345ms)
+✔ incomplete or malformed chart stays hidden (0.3227ms)
+✔ reads stored weight unit GRAMS (0.292ms)
+✔ reads stored weight unit KILOGRAMS (0.2104ms)
+✔ reads stored weight unit OUNCES (0.1932ms)
+✔ reads stored weight unit POUNDS (0.1757ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 323.5923

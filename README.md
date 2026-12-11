@@ -139,3 +139,94 @@ No specific metafield format is required.
 ## License
 
 MIT — see [LICENSE](./LICENSE).
+
+
+## Storefront decisions
+
+1. **Recommendation.** Keep the theme as Trailhead Gear's primary storefront for
+   now: this brief does not establish a need that justifies a second rendering
+   stack and its maintenance. Reconsider if a specific experience cannot be
+   delivered adequately in the theme and the team can own the headless stack.
+
+2. **Specs and API values.** Product-page specs are queried only in the product
+   query. These are the definitions recorded for the earlier theme assignment:
+   - custom.weight: weight; JSON string parsed into its value and stored unit.
+   - custom.waterproof_rating: single_line_text_field; displayed verbatim.
+   - custom.materials: list.single_line_text_field; JSON string parsed into a list.
+   - custom.size_chart: metaobject_reference; resolved through reference fields.
+   Size chart fields: name, measurement_name, sizes, measurements.
+   TODO: capture real Storefront API values and verify the current types.
+   Test fixtures are not evidence of actual store data.
+
+3. **Theme parity.** Match snippets/specs.liquid: Weight, Waterproof rating,
+   Materials, in that order. Hide missing rows. Materials are individual list
+   items. Preserve stored weight units. A size chart needs nonempty sizes and
+   measurements. Render nothing when there are no rows and no valid chart.
+   TODO: compare actual weight formatting with Liquid metafield_text and capture
+   complete, partial, empty, and app-edit screenshot evidence.
+
+4. **Storefront access.** Verify access on all four product metafield definitions
+   and the Size chart metaobject definition. Earlier assignment notes recorded
+   access enabled, but current access has not yet been rechecked for this work.
+   TODO: record where each current setting was checked.
+
+5. **Filters.** Collection filter labels, values, counts and input come from the
+   API response, not a rating list in code. The existing collection loader sends
+   URL-derived filters to the API. Enable the waterproof rating filter in Search
+   & Discovery. A newly assigned rating should then appear without a code edit.
+   TODO: prove the new choice with count 1 and a filtered URL, including combined
+   product-type/price filters, reload, shared links, Back and an empty result.
+
+6. **Server and browser.** The product loader performs the query; React renders
+   the returned product. The pure specs parser contains no credentials or SDK.
+   TODO: inspect environment handling and confirm the private token is absent
+   from dist/client after building. Never commit .env or token values.
+
+7. **Reviewer access.** The production environment was shown as private during
+   setup. Plan for reviewer staff access unless a working share link is verified.
+   TODO: record the production URL, PR preview URL and tested access method.
+
+## Assignment 14.2 checks and evidence
+
+Run locally with Node 22.12+ or 24:
+
+~~~sh
+npm install
+npx shopify hydrogen link --storefront "Trailhead Gear"
+npx shopify hydrogen env pull
+npm run dev
+~~~
+
+Data must come from the linked Trailhead Gear store, not mock.shop.
+Keep .env private. Do not include it in screenshots or commits.
+
+~~~sh
+npm test
+npm run typecheck
+npm run build
+~~~
+
+Outstanding: real collection/channel publication checks, current access checks,
+Windows GraphQL workaround if needed, intentional failures with restoration,
+browser-token scan, parity screenshots, new-filter-value proof, clean final checks,
+preview deployment and pull request. None are claimed completed by this README.
+
+## Pause checkpoint: Assignment 14.2
+
+- Implementation checkpoint: 312ac76.
+- PR: https://github.com/AndiswaMbonambi08/trailhead-storefront/pull/1
+- Preview: https://01m9eqg91ya5vc1m1nd0a5e203-6d0311cada4d28ea106e.myshopify.dev
+- 35 specs tests passed; full typecheck including GraphQL passed.
+- Production build passed after the stored-weight-unit fix.
+- Earlier browser-build scan found no private token in 41 files.
+- Misspelled query field and raw-weight-JSON failures were captured,
+  restored, and checked successfully.
+- Trek Pack specs were confirmed on the deployed preview.
+- Search & Discovery installed; Waterproof rating and Product type added.
+- Camping showed Water-resistant (1), plus product-type options.
+
+Still outstanding: theme/Hydrogen screenshot comparisons, Spec Manager edit
+proof, new rating/count-1 proof, URL/reload/Back/combined/empty filter checks,
+storefront-access-off evidence and restoration, completed README decisions,
+reviewer access verification, and final PR evidence.
+Assignment 14.2 is paused, not complete. Do not merge solely from this checkpoint.
