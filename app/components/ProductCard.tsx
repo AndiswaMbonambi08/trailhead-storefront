@@ -49,6 +49,30 @@ type ProductCardProps = {
   priority?: boolean;
 };
 
+// Performance (Assignment 14.4): ask Shopify's CDN for a resized image instead of the
+// full-size original, and let the browser pick the smallest one that fits the card.
+const CARD_IMAGE_WIDTHS = [200, 300, 400, 600, 800] as const;
+const CARD_IMAGE_SIZES = "(min-width: 1024px) 30vw, 50vw";
+const CARD_IMAGE_DEFAULT_WIDTH = 400;
+
+// 1x1 transparent GIF: touch screens can't hover, so they get this instead of the hover image.
+const TRANSPARENT_PIXEL =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+function resizedImageUrl(url: string, width: number) {
+  try {
+    const resized = new URL(url);
+    resized.searchParams.set("width", String(width));
+    return resized.toString();
+  } catch {
+    return url;
+  }
+}
+
+function resizedImageSrcSet(url: string) {
+  return CARD_IMAGE_WIDTHS.map((width) => `${resizedImageUrl(url, width)} ${width}w`).join(", ");
+}
+
 export function ProductCard({ product, priority = false }: ProductCardProps) {
   const primaryImage = product.featuredImage ?? product.images.nodes[0] ?? null;
   const hoverImage = product.images.nodes[1] ?? null;
@@ -68,22 +92,35 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
         {primaryImage ? (
           <div className="h-full w-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]">
             <img
-              src={primaryImage.url}
+              src={resizedImageUrl(primaryImage.url, CARD_IMAGE_DEFAULT_WIDTH)}
+              srcSet={resizedImageSrcSet(primaryImage.url)}
+              sizes={CARD_IMAGE_SIZES}
+              width={CARD_IMAGE_DEFAULT_WIDTH}
+              height={CARD_IMAGE_DEFAULT_WIDTH}
               alt={primaryImage.altText ?? product.title}
               className="h-full w-full object-cover"
               loading={priority ? "eager" : "lazy"}
               fetchPriority={priority ? "high" : "auto"}
+              decoding={priority ? "sync" : "async"}
             />
           </div>
         ) : null}
         {hoverImage ? (
           <div className="pointer-events-none absolute inset-0 opacity-0 motion-safe:transition-opacity motion-safe:duration-300 motion-safe:group-hover:opacity-100">
-            <img
-              src={hoverImage.url}
-              alt={hoverImage.altText ?? ""}
-              className="h-full w-full object-cover"
-              loading="lazy"
-            />
+            <picture className="block h-full w-full">
+              <source media="(hover: none)" srcSet={TRANSPARENT_PIXEL} />
+              <img
+                src={resizedImageUrl(hoverImage.url, CARD_IMAGE_DEFAULT_WIDTH)}
+                srcSet={resizedImageSrcSet(hoverImage.url)}
+                sizes={CARD_IMAGE_SIZES}
+                width={CARD_IMAGE_DEFAULT_WIDTH}
+                height={CARD_IMAGE_DEFAULT_WIDTH}
+                alt={hoverImage.altText ?? ""}
+                className="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </div>
         ) : null}
         {badge ? (

@@ -39,3 +39,18 @@ jobs:
         run: npx shopify hydrogen deploy
         env:
           SHOPIFY_HYDROGEN_DEPLOYMENT_TOKEN: ${{ secrets.OXYGEN_DEPLOYMENT_TOKEN_1000187814 }}
+
+      - name: Show preview URL
+        run: |
+          if [ -f h2_deploy_log.json ]; then
+            url=$(node -e "const l=require('./h2_deploy_log.json'); console.log(l.url || '')")
+            if [ -n "$url" ]; then
+              echo "PREVIEW_URL=$url"
+              echo "### Oxygen preview: $url" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "No url field. Keys in log:"
+              node -e "console.log(Object.keys(require('./h2_deploy_log.json')).join(', '))"
+            fi
+          else
+            echo "h2_deploy_log.json not found"
+          fi
